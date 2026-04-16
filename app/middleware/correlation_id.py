@@ -5,8 +5,9 @@ from fastapi import Request
 from loguru import logger
 from starlette.middleware.base import BaseHTTPMiddleware
 
-# Context variable for correlation ID (shared with logging module)
+# Context variables for request-scoped logging (shared with services)
 correlation_id_var: ContextVar[str] = ContextVar("correlation_id", default="")
+user_id_var: ContextVar[str] = ContextVar("user_id", default="")
 
 
 class CorrelationIdMiddleware(BaseHTTPMiddleware):
